@@ -1,0 +1,473 @@
+---
+title: Titulo
+toc: true
+header-includes:
+   - \usepackage[spanish]{babel}
+   - \usepackage{amsmath}
+   - \newtheorem{thm}{Teorema}
+   - \usepackage{tcolorbox, empheq}
+author: Juanjo 
+output: pdf_document
+
+---
+
+
+# Los espacios de Hilbert 
+
+Los espacios de Hilbert son una generalización de los espacios euclideos en donde hay definido un
+producto escalar de vectores. Topológicamente un espacio de Hilbert es un espacio normado, pero el
+recíproco no es cierto. La idea es hacer geometria con espacios de funciones. 
+
+### El producto escalar 
+
+En primer lugar hay que ver como definir un producto escalar en un espacio vectorial general
+complejo. Algebraicamente un producto escalar es una forma bilineal cuando se trata de espacios
+reales, es decir lineal respecto las dos variables. En el caso más general es sesquilineal.   
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Sea \( H\) un espacio vectorial complejo, entonces un producto escalar en \( H\) es una aplicación 
+\[ H \times H \longrightarrow \mathbb{C}\] 
+
+que cumple las propiedades 
+
+\begin{enumerate} 
+\item Sesquilinealidad: Es una aplicación lineal respecto la segunda variable (esto es una
+convención, se puede elegir linealidad respecto la primera variable y es equivalente) 
+\[ \langle x , \alpha y_1 + \beta y_2\rangle = \alpha \langle x, y_1 \rangle +\beta \langle x, y_2\rangle  \]
+
+y respecto la primera variable cumple 
+\[ \langle  \alpha x_1 + \beta x_2 , y \rangle = \overline{\alpha} \langle x_1, y \rangle + \overline{\beta} \langle x_2, y\rangle  \]
+
+
+
+\item Hermiticidad: 
+\[ \langle x,y \rangle = \overline{\langle y,x\rangle}\]
+
+\item Definida positiva: \( \langle x, x \rangle \) es real y \[ \langle x, x \rangle \geq 0\] para
+todo \( x \in H\). 
+
+
+
+\end{enumerate}
+\end{tcolorbox}
+
+
+
+### Definición de espacio de Hilbert 
+
+Cuando definimos un producto escalar en un espacio vectorial \( H\) lo dotamos de una estructura
+topológica porque el producto escalar define una norma en \( H\) 
+\[ \|x\| = \sqrt{\langle x,x \rangle }\]
+
+Es fácil ver que se trata de una norma. Entonces a un espacio donde hemos definido un producto
+escalar lo llamamos espacio pre-Hilbert y es un espacio normado y por lo tanto métrico. Ahora bien,
+¿es espacio de Banach? Pues no necesariamente. Para que sea espacio de Hilbert necesitamos que
+también sea completo.  
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un espacio de Hilbert es un espacio vectorial en el que hemos definido un producto escalar \(
+\langle \; , \; \rangle \) y que es completo respecto la norma definida por el producto escalar \(
+\|x\|= \sqrt{\langle x,x\rangle}\). 
+\end{tcolorbox}
+
+### Observación: 
+
+Recordemos que todos los espacios normados de dimensión finita són completos y por lo tanto espacios
+de Banach. Como los espacios de pre-Hilbert son un tipo de espacios normados eso implica que todos
+los espacios de dimensión finita en los que hemos definido un producto escalar son espacios de
+Hilbert. 
+
+
+### La desigualdad de Cauchy-Swartz 
+
+La desigualdad de Cauchy-Swartz en un espacio euclideo real es la siguiente desigualdad
+\[ |x_1 y_1 + x_2 y_2 + ... + x_n y_n| \leq \sqrt{x^2_1 + ... + x^2_n} \cdot \sqrt{y^2_1 + ... + y^2_n}\]
+
+o de forma equivalente
+\[ (x_1 y_1 + x_2 y_2 + ... + x_n y_n)^2 \leq (x^2_1 + ... + x^2_n) \cdot (y^2_1 + ... + y^2_n)\]
+
+
+
+Esta desigualdad puede generalizarse para cualquier espacio de Hilbert 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}[Cauchy-Swartz] 
+Sea \( H\) un espacio de Hilbert, entonces se cumple 
+\[ |\langle x,y\rangle| \leq \|x\| \cdot \|y\|\]
+
+
+para todos \( x,y \in H\) . 
+\end{thm}
+\end{tcolorbox}
+
+
+### Continuidad del producto escalar 
+
+Una consecuencia de la desigualdad de Cauchy-Swartz es que el producto escalar es una función
+continua. Consideremos un par de vectores \( x_0, y_0\), entonces 
+\[ |\langle x,y\rangle - \langle x_0, y_0 \rangle | = \underbrace{| \langle x-x_0, y-y_0 \rangle |}_{\text{sesquilinealidad}} \leq \underbrace{\| x-x_0\| \cdot \|y-y_0\|}_{\text{Cauchy-Swartz}} \]
+
+
+Equivalente a la continuidad ya que la diferencia puede hacerse arbitrariamente pequeña. Como el
+producto escalar es continuo podemos hacer el paso al límite 
+\[ \lim_{n \rightarrow \infty} \langle x_n, y \rangle = \langle \lim_{n \rightarrow \infty} x_n , y\rangle \]
+
+
+
+
+
+
+
+### La identidad del paralelogramo 
+
+La identidad del paralelogramo és una identidad que se cumple en los espacios euclideos y que se
+extiende a los espacios de Hilbert. Dado un paralelogramo de vértices \( A,B,C,D\) la identidad del
+paralelogramo nos dice que la suma de los cuadrado de las longitudes de los lados coincide con la
+suma de los cuadrados de las longitudes de las diagonales. 
+\[ 2 |\overline{AB}|^2 + 2 |\overline{BC}|^2 = |\overline{AC}|^2 + |\overline{BD}|^2\]
+
+Bien, pues cuando pasamos a los espacios de Hilbert la identidad del paralelogramo es condición
+necesaria y suficiente para que un espacio donde hemos definido un producto escalar sea espacio de
+Hilbert.
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}[Identidad del paralelogramo]   
+Un espacio vectorial \( H\) con un producto escalar es espacio de Hilbert si y sólo si cumple la
+identidad
+\[ 2\|x\|^2 + 2 \|y\|^2 = \|x+y\|^2 + \|x-y\|^2\]
+\end{thm}
+\end{tcolorbox}
+
+
+### Identidad de polarización 
+
+
+
+
+# El espacio \( \ell^2\) 
+
+El espacio \( \ell^2\) aparece cuando queremos considerar un espacio de vectores infinitos \( (x_1,
+x_2, ..., x_n , ...)\). Si extendemos el producto escalar usual en \( \mathbb{C}^n\) obtenemos la
+norma 
+\[ \|x\| = |x_1|^2 + ... + |x_n|^2 + ... = \sum^\infty_{n=1} |x_i|^2\] 
+
+que da lugar al espacio \( \ell^2\). Así pues \( \ell^2\) es un espacio pre-Hilbert con el producto
+escalar 
+\[ \langle x , y\rangle = x_1 \overline{y}_1 + ... + x_n \overline{y}_n + ...  \] 
+
+\newpage
+# Ortogonalidad y proyecciones
+
+La ortogonalidad generaliza el concepto de vectores perpendiculares en espacios euclideos. 
+
+### Vectores ortogonales 
+
+ \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Dos vectores \( x,y\) son ortogonales si y sóli si su producto escalar es cero. 
+\[ x \perp y \Leftrightarrow \langle x,y \rangle = 0 \]
+\end{tcolorbox}
+
+### Complemento  ortogonal 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Sea \( M\) un conjunto de un espacio de Hilbert \( H\), entonces el complemento ortogonal de \( M\) es el
+conjunto 
+\[ M^\perp = \{ y \in H : x \perp y , \, \forall x \in M\}\]
+\end{tcolorbox}
+
+Es fácil comprobar que \( M^\perp\) es un subespacio ya que cualquier combinación lineal \( \alpha
+y_1 + \beta y_2 \) de vectores \( y_1, y_2 \in A^\perp\) cumple 
+\[ \langle x,  \alpha
+y_1 + \beta y_2\rangle =0 \] 
+
+para todo \( x\in M\) gracias a las propiedades del producto escalar. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( H\) un espacio de Hilbert y \( M\) un subconjunto de \( H\). Entonces el subespacio \(
+M^\perp\) es cerrado. 
+\end{thm}
+\end{tcolorbox}
+
+
+### Demostración: 
+
+Si \( A^\perp \) es cerrado eso implica que tiene que coincidir con su adherencia \(
+\overline{A^\perp}\). Entonces tenemos que comprobar que todo vector de \( \overline{A^\perp}\)
+también pertenece a \( A^\perp\) y como \( A^\perp \subset \overline{A^\perp}\) eso implica \(
+A^\perp = \overline{A^\perp}\). Como \( \overline{A^\perp}\) es cerrado eso implica que para todo \(
+x \in \overline{A^\perp}\) existe una sucesión \( x_n\) de elementos de \( A^\perp\) tal que \( x_n
+\rightarrow x\). Ahora tenemos que ver si \( x \in A^\perp\), para ello calculamos el producto
+escalar con cualquier \( y \in A\) 
+\[ \langle x,y\rangle = \langle \lim_{n \rightarrow \infty} x_n , y \rangle = \underbrace{\lim_{n \rightarrow \infty} \langle x_n , y\rangle }_{\text{Continuidad P. Escalar}} = \lim_{n \rightarrow \infty} 0 = 0 \]
+
+Con esto demostramos que \( x \in A^\perp \) y que \( A^\perp = \overline{A^\perp}\) \( \square\)
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Para cualquier conjunto cerrado \( M \subseteq \mathcal{H}\) se cumple \( M^{\perp \perp } =M\). 
+\end{thm}
+\end{tcolorbox}
+
+
+### Proyección de un vector sobre otro 
+
+ \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Sea \( \mathcal{H}\) un espacio de Hilbert y sea \( e\) un vector unitario y \( x\) otro vector cualquiera de
+\( H\). La proyección de \( x\) sobre \( e\) se define como 
+\[ x_{\parallel} := \langle x,e\rangle e\]
+
+\end{tcolorbox}
+
+A partir de la proyección de \( x\) sobre \( e\) podemos encontrar el complemento ortogonal de \( x\) respecto \( e\) 
+como 
+\[ x_{\perp} = x-x_{\parallel}\]
+
+Evidentemente \( x_{\perp}\) es perpendicular a \( e\) y esta descomposición es única. Ello nos
+lleva a que: 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Dado un \( M \subseteq \mathcal{H}\) cerrado, podemos descomponer el espacio \(
+\mathcal{H}\) como 
+\[ \mathcal{H} = M \oplus M^\perp\]
+\end{tcolorbox}
+
+
+
+
+### Proyectores 
+
+
+
+
+
+\newpage
+# Espacios de Hilbert separables 
+
+
+En los espacios euclideos podemos construir formadas por vectores ortonormales. De
+nuevo podemos generalizar esta noción a los espacios de Hilbert pero añadiendo propiedades
+topológicas de las que los espacios euclideos no disponen.  
+
+La base de Hilbert generaliza el concepto de base ortonormal de los espacios euclideos pero en este
+caso tenemos una estructura topológica de forma que podemos acercarnos arbitrariamente a cualquier
+vector del espacio mediante elementos de la base de Hilbert. 
+
+
+### Base de Hilbert
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Dado un espacio de Hilbert \( \mathcal{H}\) una base de Hilbert es un conjunto de vectores \( \mathcal{B}=\{ e_i\}_{i \in
+I} \subset H\) tales que 
+
+\begin{enumerate} 
+\item Los vectores de \( \mathcal{H}\) son ortonormales, \( e_i \perp e_j , \; i \neq j\) y \( \|e_i\|=1\). 
+
+\item El conjunto de todas las combinaciones lineales finitas de la base de Hilbert\footnote{También se dice que es total}, 
+\[ \overline{\langle e_i , i \in I\rangle} =\mathcal{H} \]
+
+\end{enumerate}
+
+\end{tcolorbox}
+
+### Observación: 
+
+Todo espacio de Hilbert admite bases de Hilbert como consecuencia de la completitud del espacio. Los
+espacios de Hilbert de dimensión finita son espacios normados con la norma inducida por el producto
+escalar y por ser de dimensión finita son espacios de Banach. En este caso las bases algebraicas
+(bases de Hamel) son bases de Hilbert. En el caso de dimensión infinita las bases de Hilbert no
+pueden ser bases algebraicas ya que en este caso no todo vector va a poder expresarse como
+combinación finita de vectores de la base\footnote{En una base algebraica o de Hamel, aunque sea
+numerable, todo vector debe ser expresable como combinación lineal finita.}. 
+
+### Observación: 
+
+Puede parecer que una base de Hilbert tiene que ser numerable, pero esto no es así. Puede haber
+casos de bases de Hilbert continuas. Por eso en ocasiones no se hable de base sinó de conjunto
+ortonormal total.  
+
+
+
+### Espacio de Hilbert separable 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un espacio de Hilbert es separable si existe una base de Hilbert numerable.
+\end{tcolorbox}
+
+
+### Observación: 
+
+La base de Hilbert de un espacio separable es un caso particular de base de Schauder. 
+
+### Ejemplo: 
+
+En \( \ell^2\) la base formada por las sucesiones \( e_i= \{ 0, 0 , ..., \underbrace{1}_{i} , 0 , 0 , ...\}\) es una base de Hilbert ya que son ortonormales
+y toda sucesión \( x_n \in \ell^2\) puede escribirse como 
+\[ x_n = \sum^\infty_{n=1} x_n e_n \] 
+
+Es decir que 
+\[ \left\|x_n - \sum^N_{n=1} x_ne_n \right\| \longrightarrow  0 , \; (N \rightarrow
+\infty) \] 
+
+Esta base es numerable, por lo tanto el espacio de Hilbert \( \ell^2\) es separable. 
+
+
+# Series de Fourier 
+
+La idea general de las series de Fourier (toman nombre del conocido desarrollo en forma de serie de
+funciones trigonométricas) es generalizar el desarrollo de un vector como combinación lineal de los
+vectores de una base ortonormal en un espacio euclideo. 
+
+### La desigualdad de Bessel 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( \mathcal{H}\) un espacio de Hilbert\footnote{Es suficiente que sea pre-Hilbert} y \( \{e_i\}_{i
+\in I}\) un sistema finito ortonormal y sea 
+\[ x = \sum^n_{i=1} a_i e_i \] 
+
+Entonces 
+\[ \|x\|^2 \geq \sum^n_{i=1} |a_i|^2\] 
+
+En el caso que el sistema sea numerable \( I=\mathbb{N}\) 
+\[ \|x\|^2 \geq \sum^\infty_{i=1} |a_i|^2\] 
+
+
+
+\end{thm}
+\end{tcolorbox}
+
+
+### Demostración: 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( \mathcal{H}\) un espacio de Hilbert y sea \( \{ e_i\}\) un conjunto ortonormal numerable\footnote{No una base algebraica o de Hamel. Pues un espacio vectorial que admite una base algebraica numerable no es completo, consecuencia del teorema de Baire (Ver Analyse Fonctionelle (Boyer))}. Sea \( a_n\) una
+sucesión de números complejos tal que 
+\[ \sum^\infty_{n=1} |a_n|^2 < \infty\] 
+
+Entonces la serie 
+\[ \sum^\infty_{n=1} a_n e_n\] 
+
+converge en un elemento de \( \mathcal{H}\). Además \( a_n =\langle x,e_n\rangle \) y se cumple la
+identidad
+\[ \|x\|= \sum^\infty_{n=1} |a_n|^2\]
+
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Puesto que queremos estudiar al convergencia de la serie \( \sum a_n e_n\) en \( \mathcal{H}\) vamos
+a comprobar que se cumple el criterio de Cauchy para series. A causa de que los \( \{e_i\}\) son
+ortonormales tenemos 
+\[ \|a_n e_n + ... + a_m e_m \|^2 = \langle a_n e_n + ... + a_m e_m , a_n e_n + ... + a_m e_m\rangle= |a_n|^2 + ... + |a_m|^2 \]
+
+Por la convergencia de \( \sum |a_n|^2\) tenemos que para todo \( \varepsilon >0 \) existe \( N \in \mathbb{N}\)  tal que 
+\[ n,m \geq N \Rightarrow  \|a_n e_n + ... + a_m e_m \| < \varepsilon  \]
+
+Con lo cual tenemos que la serie es convergente. Como \( \mathcal{H}\) es completo la sucesión de
+sumas debe converger en \( \mathcal{H} \)
+
+### Teorema de Fourier 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}  
+Sea \( \mathcal{H}\) un espacio de Hilbert separable y sea \( \{e_i\}_{i \in \mathbb{N}}\) una base
+de Hilbert. Entonces todo vector \( x\) de \( \mathcal{H}\) puede representarse de forma única
+mediante la serie 
+\[ x= \sum^\infty_{n=1} a_n e_n \; \; \; (\text{Serie de Fourier})\] 
+
+donde los coeficientes se calculan mediante el producto escalar 
+\[ a_n = \langle x, e_i\rangle\] 
+
+y cumplen la igualdad
+\[ \|x\| = \sum^\infty_{n=1} |a_n|^2 \; \; \; (\text{Identidad de Parseval})\]
+ \end{thm}
+\end{tcolorbox}
+
+
+
+
+
+
+\newpage
+# Operadores en espacios de Hilbert
+
+En un espacio de Hilbert \( H\) para cada vector \( x \in H\) podemos definir la aplicación 
+\( x^*: H \rightarrow \mathbb{C} \) definida mediante el producto escalar 
+\[ x^*(y) =\langle x, y \rangle\]
+
+\( x^*\) es una forma lineal y continua gracias a las propiedades del producto escalar y se llama
+vector dual o covector de \( x\). 
+
+### Teorema de representación de Riesz 
+
+Este teorema nos permite caracterizar los operadores lineales continuos en un espacio de Hilbert ya
+que establece una equivalencia entre estos y los vectores duales. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( H\) un espacio de Hilbert y \( f: H \rightarrow \mathbb{C}\) un operador lineal
+continuo\footnote{Y por lo tanto acotado.}. Entonces existe un único \( v \in H\) tal que 
+\[ f(x) = \langle v,x\rangle\]
+
+Ademas se cumple \( \|f\|= \|v\|\). 
+
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+(Via Blog Fernando Revilla. Hay algunas dudas sobre el proceso. El añade una argumentación sobre que
+\( N\) es cerrado por ser antiimagen por una función contniua de un cerrado. ¿Por otro lado N podria
+reducirse al cero? ¿Entonces funciona bien? Revisar ) 
+
+1. Si \( f=0\) entonces \( v=0\). 
+
+2. Para los casos no triviales \( f \neq 0\) partimos del nucleo de \( f\) 
+
+   \[ N = \text{Ker} \, f = \{ x \in H : f(x)=0\} \] 
+
+3. Construimos el ortogonal de \( N\) y elegimos un \( y \in N^\perp\) con \( \|y\|=1\)
+
+4. Construimos un vector que pertenece a \( N\) de la forma siguiente 
+
+   \[ v= f(x)y - x f(y)\] 
+
+   Para cualquier \( x \in H\). Este vector cumple \( f(v)= f(x)f(y) - f(x)f(y) =0 \)
+
+5. Puesto que \(v \in N \) eso implica que es ortogonal a \( y\) 
+
+   \[ \langle y,v \rangle=   \langle y,  f(x)y - x f(y) \rangle = f(x) \underbrace{\langle y,y \rangle}_{=1} - f(y) \langle y,x\rangle=0 \]
+
+   De aquí podemos aislar \( f(x)= f(y) \langle y,x\rangle = \langle \overline{f(y)}y,x \rangle \).
+   es decir que podemos definir \( v= \overline{f(y)}y\). Con esto hemos demostrado la existencia. 
+
+6. Unicidad: Ahora hay que demostrar que este \( v\) es único. Para ello consideremos que hubiera
+   dos \( v, v^\prime\) diferentes tales que \( f(x) = \langle v,x \rangle = \langle v^\prime, x
+   \rangle\)   
+
+   \[ \langle v,x \rangle = \langle v^\prime, x\rangle \Rightarrow \langle v,x\rangle - \langle
+   v^\prime, x \rangle=0 \Rightarrow \langle v-v^\prime, x\rangle =0 , \; \forall x \in H  \]
+
+
+
+
+
+### Observación: 
+
+Dado un operador lineal \( f\) para demostrar su continuidad es suficiente demostrar que existe un
+único vector \( v\) tal que \( f= \langle v, \; \rangle\). 
+
+### Operador adjunto 
+
+
+
+### Operadores autoadjuntos 
+
+

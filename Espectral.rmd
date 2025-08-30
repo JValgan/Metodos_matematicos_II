@@ -1,0 +1,701 @@
+---
+title: Teoria espectral 
+toc: true
+header-includes:
+   - \usepackage[spanish]{babel}
+   - \usepackage{amsmath}
+   - \newtheorem{thm}{Teorema}
+   - \usepackage{tcolorbox, empheq}
+   - \usepackage{hyperref}
+author: Juanjo 
+output: pdf_document
+---
+
+\newpage
+# Idea de la teoria espectral 
+
+Sea \( T: \mathcal{H} \rightarrow \mathcal{H}\) un operador lineal en un espacios de Hilbert con
+dominio denso en \( \mathcal{H}\). El
+problema que nos planteamos aquí es el equivalente a un problema de valores propios en álgebra
+lineal. En el problema de álgebra lineal se trata de determinar las soluiones de la ecuación 
+\[ A v = \lambda v\] 
+
+Para cada valor de \( \lambda \) podemos definir un subespacio de vectores propios de forma que el
+espacio total descompone como suma directa de estos subespacios en el caso que el endomorfismo
+diagonalice. Nuestro problema aquí es más general. Vamos a partir del estudio del operador \( T -
+\lambda I\) con \( \lambda \in \mathbb{C}\) y de su inverso. 
+
+
+# Resolvente y espectro 
+
+Como hemos dicho vamos a estudiar la existencia y propiedades del operador  \( (T- \lambda I)^{-1} \). Para los valores de \( \lambda\) 
+para los que no está definido tenemos los valores propios del operador ya que \( (T - \lambda I)\)
+no es inyectivo y por lo tanto existen soluciones no triviales de \( (T- \lambda I) v=0\). Pero en
+los opoeradores en espacios de Hilbert no nos vamos a quedar sólo con los valores propios.  
+
+
+### Resolvente 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+El resolvente de un operador \( T\) para un valor \( \lambda \in \mathbb{C}\) es el operador \(
+R_\lambda = (T- \lambda I)^{-1}\). 
+\end{tcolorbox}
+
+### Valores regulares y conjunto resolvente 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Se llaman valores regulares de \( T\) a los  valores complejos \( \lambda\) que cumplen 
+\begin{enumerate} 
+\item Existe \( R_\lambda = (T - \lambda I)^{-1}\) (Es decir que \( (T - \lambda I)\) es inyectivo). 
+
+\item El operador \( R_{\lambda}\) es acotado y por lo tanto continuo. 
+
+\item El dominio\footnote{Equivalente a decir que la imagen de \( T- \lambda I\) es densa en\( \mathcal{H}\). } de \( R_\lambda\) es denso en \( \mathcal{H}\). 
+
+\end{enumerate}
+
+El conjunto de todos los valores regulares \( \rho(T)\) se llama conjunto resolvente de \( T\). 
+\end{tcolorbox}
+
+
+### Observación: 
+
+Un valor complejo \( \lambda \) es regular si y sólo si \( (T - \lambda I)^{-1}\) es acotado y con
+dominio denso en \( \mathcal{H}\). 
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+El conjunto resolvente de un operador T siempre es un conjunto abierto en \( \mathbb{C}\). 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Consideremos un \( \lambda_0 \in \rho(T)\) y consideremos un \( \lambda \in \mathbb{C}\) y
+cosntruimos el operador \( T - \lambda I\). La pregunta es que condición ha de cumplir para
+pertenecer al resolvente. En primer lugar \( (T-\lambda I)\) debe ser inyectivo para que exista el
+inverso. De las propiedades de la norma tenemos que \( \|(T-\lambda I) v\|\) para todo \( v \in
+\mathcal{H}\) sólo puede ser cero si \( (T - \lambda I)\) es inyectivo en el caso \( v=0\). Si no es
+inyectivo habrá otros valores de \( v\) para los que dará cero (recordemos que un operador lineal es
+inyectivo si su nucleo se reduce al subespacio trivial). Vamos a realizar ciertas manipulaciones con
+esta norma
+\[ \|(T - \lambda I)v\| = \| (T - \lambda_0 I  + \lambda_0 I -\lambda I)v \| =\| (T - \lambda_0 I)v - (\lambda - \lambda_0)I v  \| \geq 
+\| (T- \lambda_0 I) v\| - |\lambda -\lambda_0| \|v\|
+\] 
+
+Donde en el último punto hemos utilizado la desigualdad triangular en forma inversa. Ahora vamos a
+escribir \( \|v\| = \| (T - \lambda_0 I )^{-1} (T- \lambda_0 I) v \| = \|(T- \lambda_0 I)^{-1}\|
+\| (T - \lambda_0 I) v \|\) y lo sustituimos en lo que teníamos 
+\[  \|(T - \lambda I)v\|\geq  \| (T- \lambda_0 I) v\| - |\lambda -\lambda_0| \|v\|
+| (T- \lambda_0 I) v\| - |\lambda -\lambda_0| \|v\|
+ \geq \|(A- \lambda_0 I)v\| \cdot \left[ 1- |\lambda- \lambda_0| \| (T- \lambda_0 I)^{-1} \|\right] \]
+
+La segunda desigualdad es por el supremo en la definición de la norma del operador. Finalmente
+observemos que si \( |\lambda -\lambda_0|< \|(T-\lambda_0 I)^{-1}\|^{-1} \) tenemos como
+consecuencia que \( \|(T -\lambda I)v\| \geq 0\) para todo \( v\) del dominio y sólo puede ser \( 0\) para \( v=0\). Por lo tanto 
+para todo \( \lambda_0 \in \rho(T)\) existe un disco abierto \( D(\lambda_0, R) \subset \rho(T)\)
+con \( R= \frac{1}{\|(T- \lambda I)^{-1}\|}\) \( \square\)
+
+
+### Observación: 
+
+De esta demostración deducimos que si \( \lambda \in \rho(T)\) entonces todos los valores del disco
+abierto \( D(\lambda, R=\frac{1}{\|T-\lambda I\|^{-1}} )\) también pertenecen al resolvente del
+operador. 
+
+### Espectro de un operador 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+El espectro de un operador \( T\) es el complementario del conjunto resolvente y se representa por
+\( \sigma(T)\). 
+\[ \sigma(T) = \mathbb{C} \setminus \rho(T)\]
+\end{tcolorbox}
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+El espectro de un operador siempre es un conjunto cerrado de \( \mathbb{C}\). 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+El resolvente es su complementario y hemos visto que siempre es abierto \( \square\)
+
+### Descomposición del espectro 
+
+El espectro se puede descomponer en tres conjuntos disjuntos, el espectro puntual, el espectro
+continuo y el espectro residual. 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\paragraph{El espectro puntual:} El espectro puntual está formado por los valores \( \lambda\) para
+los que no existe operador resolvente \( R_\lambda =(T - \lambda I)^{-1}\). Es decir que son los
+valores para los que \( (T - \lambda I)\) no es inyectivo que es equivalente a decir los valores
+para los que la ecuación \( Tv = \lambda v\) tiene soluciones distintas de la trivial.  
+\end{tcolorbox}
+
+### Observación: 
+
+El espectro puntual corresponde a los valores propios del operador. 
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\paragraph{Espectro continuo:} El espectro continuo está formado por por los valores \( \lambda \in
+\mathbb{C}\) para los cuales existe el resolvente \( R_\lambda =(T - \lambda I)^{-1}\) y su imagen
+es densa, pero el operador resolvente no es acotado y por lo tanto no es continuo. 
+\end{tcolorbox}
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\paragraph{Espectro puntual:} El espectro puntual está formado por los valores complejos para los
+cualqes existe resolvente acotado pero su imagen no es densa en \( \mathcal{H}\). 
+\end{tcolorbox}
+
+
+### Ejemplo: 
+
+Consideremos el operador \( T: \ell^2 \longrightarrow \ell^2\) definido de la forma siguiente: 
+\[ T(x_1, x_2, x_3, x_4, x_5 , ... ) = (x_2 , x_1, 2x_3 , x_4, 0 , ...)\] 
+
+Vamos a determinar sus espectros puntual y continuo. Para el espectro puntual hay que plantear \( Tx_n = \lambda x_n\) 
+\[ 
+\begin{array}{l}
+x_2 = \lambda x_1 \\
+x_1 = \lambda x_2 \\ 
+2x_3 = \lambda x_3 \\ 
+x_4 = \lambda x_4 \\ 
+x_5 = 0 \\
+... \\
+\end{array} 
+\]
+
+### Serie de Neumann y existencia del espectro de un operador lineal acotado 
+
+En primer lugar podemos saber si un valor complejo pertenece al resolvente o al espectro de un
+operador lineal acotado. La respuesta es sí, y el criterio nos lo da la norma del operador. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T : \mathcal{H} \longrightarrow \mathcal{H}\) un operador lineal acotado. Entonces si \(
+|\lambda| > \|T\| \Rightarrow \lambda \in \rho(T)\).
+\end{thm}
+\end{tcolorbox}
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}[Serie de Neumann]   
+Sea \( T : \mathcal{H} \longrightarrow \mathcal{H}\) un operador lineal acotado. Entonces
+\[ R_\lambda =(T- \lambda I)^{-1} = \dfrac{-1}{\lambda} \sum^\infty_{n=0} \left( \dfrac{T}{\lambda}\right) \]
+\end{thm}
+\end{tcolorbox}
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Todo operador lineal acotado tiene un espectro no vacio. 
+\end{thm}
+\end{tcolorbox}
+
+
+
+### El radio espectral 
+
+El radio espectral se define como el radio más pequeño del disco del plano complejo centrado en 0
+que contiene al espectro de un operador. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\paragraph{Radio espectral:} 
+\[ r(T)= \text{sup} \{ |\lambda| : \lambda \in \sigma (T) \}\]
+\end{tcolorbox}
+
+### Observación: 
+
+El teorema 3 nos muestra que el radio espectral está acotado superiormente por la norma del operador 
+\[ r(T) \leq \|T\|\]
+
+
+Es possible encontrar una fórmula exacta para el radio espectral aunque no siempre es fácil de
+aplicar. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador lineal acotado. Entonces su radio espectral tiene valor 
+\[ r(T) = \lim_{n \rightarrow \infty} \sqrt[n]{\|T^n\|}\] 
+\end{thm}
+\end{tcolorbox}
+
+
+
+### Subespacios propios 
+
+Los valores del espectro discreto son los valores propios del operador \( T\) com operador lineal en
+\( \mathcal{H}\). Por lo tanto los vectores propios son los vectores que cumplen 
+\[ (A - \lambda I) v=0 \] 
+
+El conjunto de vectores propios forma un subespacio llamado subespacio propio de \( \lambda\). 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+El subespacio asociado al valor propio \( \lambda\) del espectro discreto es
+\[ V_\lambda = \text{Ker} (T - \lambda I) \]
+\end{tcolorbox}
+
+
+### Cuasi vectores propios 
+
+Para un valor \( \lambda\) del espectro continuo no existen vectores propios pues existe el
+resolvente \( R_\lambda =(T - \lambda I)^{-1}\) y por lo tanto no existen soluciones diferentes de
+la trivial de \( (T - \lambda I) v=0\). Sin embargo se puede demostrar la existencia de sucesiones
+\( v_n\) tales que \( (T- \lambda I) v_n \rightarrow 0, \, (n\rightarrow \infty)\).  
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T: \mathcal{H} \longrightarrow \mathcal{H}\) un operador lineal. Entonces un \( \lambda \in
+\mathbb{C}\) pertenece al espectro discreto o continuo si y sólo si existe una sucesión \( v_n\) de
+vectores normalizados (\( \|v_n\| =1 \)) tal que 
+\[ \lim_{n \rightarrow \infty} (T-\lambda I) v_n =0\]
+
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+\( \Rightarrow ) \) 
+
+Sea \( \lambda \in \sigma_p (T)\) entonces \( (T- \lambda I)\) no es inyectivo y por lo tanto existe
+algún \( v\) que podemos normalizar tal que \( (T- \lambda I) v=0\). Entonces la sucesión \( v_n=v\) para todo \( n \in \mathbb{N}\) 
+cumple \( (A- \lambda I) v_n \rightarrow 0, \; (n \rightarrow \infty)\) ya que es una sucesión de
+ceros. 
+
+Consideremos ahora el otro caso y supongamos que \( \lambda \in \sigma_c(T)\). En este caso si
+existe el operador \( (T- \lambda I)^{-1}\) pero no es acotado, es decir que existe alguna sucesión
+\( \{ u_n\} \subset \mathcal{H}\) tal que 
+\[ \|(T- \lambda I)^{-1}\| \geq \dfrac{\|(T - \lambda I)^{-1} u_n\|}{\|u_n\|} \rightarrow \infty \] 
+
+Entonces la sucesión \(  (T- \lambda I)^{-1} u_n\) normalizada cumple las condiciones del teorema: 
+\[ v_n = \dfrac{(T-\lambda I)^{-1} u_n }{\|(T- \lambda I)^{-1} u_n \|}\] 
+
+\[ \|(T- \lambda I) v_n\| = \dfrac{ \|(T - \lambda I)(T- \lambda I)^{-1} u_n\|  }{\|(T- \lambda I)^{-1}u_n\|} =
+\dfrac{\|u_n\|}{\|(T - \lambda I)^{-1} u_n \|}= \dfrac{1}{\|(T - \lambda I)^{-1} u_n \|} \longrightarrow 0 , \; (n \rightarrow \infty)  \]
+
+
+\( \Leftarrow ) \)
+
+Existe una sucesión de vectores \( v_n\) normalizados tal que \( (T- \lambda I)v_n \rightarrow 0, \;
+(n \rightarrow \infty ) \). Entonces definimos la sucesión \( u_n= (T - \lambda I)v_n\) y como se
+trata de una familia de vectores del espacio de Hilbert debe cumplir 
+\[ \|(T- \lambda I)^{-1}\| \geq \dfrac{\|(T-\lambda I)^{-1} u_n\|}{\|u_n\|}\]
+
+Desarrollando esta expresión vemos que \( (T - \lambda I)^{-1}\) no está acotado 
+\[ \|(T- \lambda I)^{-1}\| \geq \dfrac{\|(T-\lambda I)^{-1} u_n\|}{\|u_n\|}= \dfrac{\|v_n\|}{\|(T- \lambda I)v_n\|} \rightarrow \dfrac{1}{0} =\infty\]
+
+\( \square\)
+
+\newpage
+# El operador adjunto 
+
+ \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Sea \( T: \mathcal{H} \rightarrow \mathcal{H}\) un operador lineal acotado. El operador adjunto es
+el operador lineal acotado \( T^\dagger\) que cumple 
+\[ \langle Tx, y\rangle =  \langle x, T^\dagger y \rangle\]
+\end{tcolorbox}
+
+ \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador lineal acotado. Entonces su operador adjunto existe y cumple 
+\[ \|T^\dagger\| = \|T\|\]
+\end{thm}
+\end{tcolorbox}
+
+### Propiedades del operador adjunto 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+
+
+\begin{enumerate} 
+\item \( (T^\dagger)^\dagger =T \) 
+
+\item \( (T +S)^\dagger = T^\dagger + S^\dagger\) 
+
+\item \( (\lambda \cdot T)^\dagger = \lambda^* \cdot T^\dagger\) 
+
+\item \( (T S)^\dagger = S^\dagger T^\dagger\)
+
+\end{enumerate}
+\end{tcolorbox}
+
+
+### Relación entre los espectros de un operador y el de su adjunto
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador lineal acotado. Entonces se cumple: 
+\begin{enumerate} 
+\item Si \( \lambda \sigma_r(T) \Rightarrow \lambda^* \in \sigma_p(T^\dagger)\)   
+
+\item Si \( \lambda \in \sigma_c(T) \Leftrightarrow \lambda^* \in \sigma_c(T^\dagger)\)
+\end{enumerate}
+\end{thm}
+\end{tcolorbox}
+
+
+
+
+
+\newpage
+# Operadores normales 
+
+
+Los operadores normales son los que conmutan con su adjunto. Entre estos hay dos casos muy
+importantes para la formulación de la física cuántica, los autoadjuntos y los unitarios. 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un operador \( T: \mathcal{H} \longrightarrow \mathcal{H}\) acotado es normal si conmuta con su
+adjunto
+\[ T T^\dagger = T^\dagger T\]
+\end{tcolorbox}
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Un operador acotado \( T\) es normal si y sólo si \( \|T v\| = \|T^\dagger v\|\) para todo \( v \in
+\mathcal{H}\). 
+\end{thm}
+\end{tcolorbox}
+
+
+### Demostración: 
+
+
+### Observación: 
+
+Sea \( T\) un operador normal. Entonces \( (T - \lambda I)\) también es normal. De las propiedades
+del adjunto tenemos que
+\[ (T - \lambda I)^\dagger = T^\dagger - \lambda^* I\] 
+
+Para un \( v\) genérico calculamos
+\[ \|(T- \lambda I)^\dagger v \|^2 = \|T^\dagger v - \lambda^* v \|^2 =\langle T^\dagger v - \lambda^*
+v , \rangle  \]
+
+
+\[ (T- \lambda I) (T - \lambda I)^\dagger v= (T- \lambda I ) (T^\dagger v - \lambda^* v) =T T^\dagger
+v-\lambda^* Tv - \lambda T^\dagger v + |\lambda|^2 v \]
+
+Y después
+\[ (T- \lambda I)^\dagger (T - \lambda I) v= (T^\dagger- \lambda^* I ) (T  v - \lambda  v) = T^\dagger T 
+v-\lambda^* Tv - \lambda T^\dagger v + |\lambda|^2 v \]
+
+por lo tanto es normal. 
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador normal. Entonces si \( \lambda\) es un valor propio de \( T\), \( \lambda^*\) es un valor 
+propio de \( T^\dagger\). 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Sea \( v\) un vector propio de \( T\), entonces \( (T - \lambda I )v=0\) y nosotros queremos
+demostrar que también es vector propio del adjunto con valor propio \( \lambda^*\) , es decir que cumple \( (T^\dagger- \lambda^*I) v=0\). El adjunto de \( (T-
+\lambda I)\) es \( (T^\dagger - \lambda^* I) \) que como hemos visto antes también es normal. Eso
+implica que para cualquier \( w\) se cumple 
+\[ \|(T- \lambda I) w\| = \|(T- \lambda I)^\dagger w\|\]
+
+Y en particular también se cumple para un vector propio \(v \) 
+\[ \|(T- \lambda I) v\| =0 =  \|(T- \lambda I)^\dagger v\|\]
+
+\( \square\)
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Los vectores propios asociados a valores propios diferentes (diferentes de cero) son ortogonales. 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Sean \( \lambda_1, \lambda_2 \in \mathbb{C}\) dos valores propios diferentes y no nulos, es decir
+que cumplen 
+\[ T v_1 = \lambda_1 v_1\] 
+\[ T v_2 = \lambda_2 v_2\] 
+
+Utilitzando el teorema anterior vemos que se cumple 
+\[ \lambda_2 \langle v_1, v_2\rangle= \langle v_1, \lambda_2 v_2\rangle=\langle v_1, Tv_2\rangle =
+\langle T^\dagger v_1 , v_2 \rangle = \langle \lambda_1^* v_1, v_2 \rangle = \lambda_1 \langle v_1,
+v_2 \rangle\] 
+
+Como \( \lambda_1 \neq \lambda_2\) y son diferentes de cero la única opción posible es que \(
+\langle v_1, v_2 \rangle=0 \;\;   \square\) 
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador acotado normal, entonces \( \sigma_r(T)= \emptyset\). 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Del teorema 9 sabemos que si \( \lambda \in \sigma_r(T) \Rightarrow \lambda^* \in \sigma_p(T^\dagger) \). Pero del teorema 11 sabemos 
+que si \( \lambda \in \sigma_p(T) \Rightarrow \lambda^* \in \sigma_p(A^\dagger)\). Por lo tanto la
+única opción es que para estos operadores \( \sigma_r(T) = \emptyset\) \( \square\)
+
+### Ejemplo: Operadores diagonales 
+
+Sea \( \{ e_n\}_{n \in \mathbb{N}}\) una base ortonormal (base de Hilbert) de un espacio de Hilbert
+\( \mathcal{H}\). Un operador \( T\) es diagonal respecto esta base si 
+\[ T e_n = \lambda_n e_n \] 
+
+Donde \( \lambda_n \) son valores complejos. Es evidente que el espectro puntual de un operador de
+este tipo está formado por los valores \( \lambda_n\). Hemos visto (Teorema 11) que si \( \lambda_n\) es un valor propio 
+de \( T\) entonces \( \lambda^*_n\) es valor propio de \( T^\dagger\) y por lo tanto \( T^\dagger
+e_n =\lambda^*_n e_n \). Entonces podemos ver fácilmente que es normal: 
+\[ T T^\dagger e_n =|\lambda_n|^2 e_n \]
+\[ T^\dagger T e_n =|\lambda_n|^2 e_n \]
+
+Así pues el espectro residual es cero y el puntual está formado por los valores \( \lambda_n\).
+Falta encontrar el espectro continuo. Para ello en este caso es muy sencillo calcular el operador
+resolvente: Sea \( \lambda \in \mathbb{C}\) entonces \( (T - \lambda I) e_n = (\lambda_n - \lambda) e_n\) y por lo tanto el operador resolvente
+\( R_\lambda =(T - \lambda I)^{-1}\) debe actuar sobre \( e_n\) de la forma siguiente
+\[ (T- \lambda I)^{-1} e_n = \dfrac{1}{\lambda_n -\lambda} e_n \]
+
+El operador resolvente es acotado si la sucesión \( \dfrac{1}{\lambda_n - \lambda}\) es acotada, y
+no será acotado si \( \lambda_n - \lambda \rightarrow 0 , \; (n \rightarrow \infty)\). Los únicos
+valores para los que no es acotado son justamente estos últimos, por lo tanto en el caso de los
+operadores diagonales el espectro continuo está formado por los valores \( \lim_{n \rightarrow
+\infty} \lambda_n\). O dicho de otra forma los puntos del espectro continuo son los puntos de
+acumulación del espectro discreto. 
+
+
+## Operadores autoadjuntos 
+
+Los operadores autoadjuntos son operadores normales que coinciden con su adjunto. En la formulación
+de la física cuántica representan a las magnitudes observables. 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un operador lineal acotado es autoadjunto si \( T= T^\dagger\) y por lo tanto cumple
+\[ \langle Tx ,y  \rangle= \langle x, Ty\rangle \]
+\end{tcolorbox}
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( T\) un operador autoadjunto. Entonces \( \langle Tx, x \rangle\) es real para todo \( x \in
+\mathcal{H}\). 
+\end{thm}
+\end{tcolorbox}
+
+
+### Demostración: 
+
+\[ \langle Tx, x\rangle^* = \langle x, Tx \rangle \underbrace{= \langle Tx ,x
+\rangle}_{\text{Autoadjunto}} \; \square\]
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Todos los valores propios de un operador autoadjunto son reales. 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+Sea \( \lambda\) un valor propio de \( T\), \( Tv= \lambda v\). Entonces 
+\[ \lambda \langle v,v\rangle = \langle \lambda v , v\rangle = \underbrace{\langle Tv, v \rangle = \langle v, Tv
+\rangle}_{\text{Autoadjunto}} = \langle v, \lambda v\rangle = \lambda^* \langle v,v \rangle \]
+
+De aquí deducimos \( \lambda= \lambda^* \) \( \square\)
+
+
+## Proyectores ortogonales
+
+Recordemos que un proyector \( P_{\mathcal{M}}\) sobre un conjunto cerrado \( \mathcal{M}\) (y por
+lo tanto subespacio de Hilbert) del espacio de Hilbert \(\mathcal{H} \) es un operador que a cada
+vector \( v\) del espacio de Hilbert le asigna su proyección \( Pv\) sobre \( \mathcal{M}\). Y esta
+proyección nos permite descomponer cualquier vector del espacio de forma única como 
+\[ v= Pv + v_{\perp}\]
+
+Evidentemente el proyector debe cumplir \( P^2_{\mathcal{M}} =P_{\mathcal{M}}\). Es fácil ver que
+un proyector ortogonal es acotado
+\[ v= Pv + v_{\perp} = v_{\parallel} + v_{\perp}\]
+
+\[ \Rightarrow \|Pv\|^2 = \| v_{\parallel} \|^2 =\underbrace{\| v-v_{\perp}\|^2 = \|v\|^2 -  \| v_\perp\|^2}_{\text{Pitagoras}}\leq \| v \|^2  \]
+
+\[ \Rightarrow \|P\| \leq 1\]
+
+A partir de estas
+propiedades podemos dar una definición más general de un proyector ortogonal:
+
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Sea \( P: \mathcal{H} \longrightarrow \mathcal{H}\) un operador lineal acotado. Entonces es un
+proyector ortogonal si cumple 
+\[ P = P^2 \; (\text{Idempotente})\]
+\end{tcolorbox}
+
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Un proyector ortogonal \( P\) realiza la proyección sobre un cerrado \( \mathcal{M} \subset \mathcal{H} \). 
+\end{thm}
+\end{tcolorbox}
+
+### Demostración: 
+
+(Abellanas, Galindo, p.180) 
+
+
+### Observación: 
+
+Los proyectores ortogonales son autoadjuntos. Sea \( v \) un vector del espacio de Hilbert y \( w=Pv\) entonces
+\[ \langle Pv,u \rangle = \langle Pv , u+Pu-Pu \rangle =\underbrace{ \langle Pv, P u\rangle + \langle Pv, u-Pu\rangle = \langle Pv, Pu\rangle}_
+{ u - Pu \perp \mathcal{M}\,  \text{y} \; Pv \in \mathcal{M} }\]
+
+### Espectro de los proyectores 
+
+El espectro de los proyectores es especialmente sencillo pues es enteramente puntual y sólo tiene
+los valores propios \( 0\) y \( 1\). 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( P\) un proyector ortogonal. Entonces 
+\[ \sigma(P) = \sigma_p(P)=\{0,1\}\]
+\end{thm}
+\end{tcolorbox}
+
+
+
+## Operadores unitarios 
+
+
+Los operadores unitarios son los operadores unitarios que conservan el producto escalar del espacio
+de Hilbert. En la formulación de la física cuántica sirven para estudiar la evolución temporal de un
+sistema. 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un operador unitario \( U: \mathcal{H} \longrightarrow \mathcal{H}\) es un operador que conserva el
+producto escalar
+\[ \langle Ux, Uy\rangle= \langle x,y \rangle\]
+
+Para todo \( x,y \in \mathcal{H}\). 
+\end{tcolorbox}
+
+
+### Observación: 
+
+Los operadores unitarios siempre tienen norma igual a \( 1\) 
+\[ \dfrac{\|Uv\|^2}{\|v\|^2} = \dfrac{\langle Uv, Uv \rangle}{\|v\|^2} = \dfrac{\langle v,v\rangle}{\|v\|^2}= \dfrac{\|v\|^2}{\|v\|^2}=1   \]
+
+
+Los operadores unitarios quedan caracterizados con la siguiente propiedad: su inverso coincide con su
+adjunto. 
+
+\subitem \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+Sea \( U\) un operador acotado en un espacio de Hilbert. Entonces es unitario si y sólo si \[ U^{-1}=U^{\dagger}\]
+\end{thm}
+\end{tcolorbox}
+
+
+### Espectro de un operador unitario 
+
+ \begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+\begin{thm}   
+El espectro de un operador unitario \( \sigma(U)=\sigma_p(U) \cup \sigma_c(U)\) está contenido en la
+circumferencia unidad \( \{ \lambda \in \mathbb{C} : |\lambda| =1\}\). 
+\end{thm}
+\end{tcolorbox}
+
+
+\newpage
+
+# Operadores isométricos 
+
+\begin{tcolorbox}[colback=gray!45!white,colframe=white!1!white,] 
+Un operador acotado es isométrico si conserva la norma, es decir \( \|T v\|= \|v\| \) para todo \( v \in \mathcal{H}\).  
+\end{tcolorbox}
+
+### Observación: 
+
+Un operador isométrico tienen norma 1 
+\[ \dfrac{\|Sv\|}{\|v\|} = \dfrac{\|v\|}{\|v\|}=1 \]
+
+Para todo \( v \in \mathcal{H}\) luego \( \|T\| =1\). 
+
+### Observación: 
+
+Los operadores unitarios son también isométricos. Sin embargo un operador unitario también es normal
+y no todos los operadores isométricos son normales. 
+
+
+### Ejemplo: Operador shift a la derecha 
+
+Sea \( \{e_n\}\) una base de Hilbert de \( \ell^2\) y definimos el operador \( Se_n =e_{n+1}\) para todo \( n \in
+\mathbb{N}\). Sea \( v \in \ell^2\) entonces puede escribirse como combinación lineal de la base de
+Hilbert \( v= \sum^\infty_{n=1} a_n e_n\). Aplicamos el operador S 
+\[ \|Sv\|^2 = \underbrace{\left\| \sum^\infty_{n=1} a_n e_{n+1} \right\|^2 \leq \sum^\infty_{n=1} \|a_n e_{n+1}\|^2}
+_{\text{Continuidad de la norma + D. Triangular}} = \underbrace{\sum^\infty_{n=1} |a_n|^2}_{\text{$e_n$ ortonormal}} < \|v\|^2   \]
+
+Por lo tanto 
+\[ \dfrac{\|Sv\|}{\|v\|} \leq 1 \Rightarrow \|S\|\leq 1\]
+
+La base de Hilbert más sencilla en \(
+\ell^2\)  es la canónica y \( Se_1 = S(1, 0, 0, ...) = (0,1,0,0, ...) \Rightarrow \|Se_1\| =1\) y
+por lo tanto \( \|S\| =1\). Ahora vamos a determinar el espectro: 
+
+En primer lugar sabemos que el radio espectral es como mucho igual a 1 por lo que acabamos de decir en el
+punto anterior.
+
+Para el espectro puntual tenemos que determinar si las ecuaciones siguientes tienen solución 
+\[ S (a_1, a_2, ..., a_n , ...) = \lambda (a_1, a_2, ..., a_n , ... )\]
+\[ \Rightarrow (0,a_1, a_2 , ... , a_{n-1}, ... ) = \lambda (a_1, a_2, ... , a_n , ... )\]
+\[ 
+\Rightarrow \left\lbrace \begin{array}{c}
+0 = \lambda a_1 \\
+a_1 = \lambda a_2 \\
+a_2 = \lambda a_3 \\
+\vdots \\
+a_{n-1} = \lambda a_n \\
+\vdots \\
+\end{array}\right.
+\]
+
+De la primera ecuación tenemos que \( \lambda =0\) o \( a_1 =0\). Si \( \lambda=0\) entonces no se
+pueden cumplir las otras ecuaciones. \( a_1=0\) y \( \lambda\) no puede ser \( 0\) entonces todos
+los demás términos son nulos. Es decir que el único valor \( v\) para el cual se cumple \( (S-
+\lambda I) v=0\) es \( v=0=(0,0,...)\) y por lo tanto \( (S-\lambda I)\) siempre es inyectivo por lo
+cual existe el resolvente \( (S-\lambda I)^{-1}\) para todo \( \lambda \in \mathbb{C}\) y el
+espectro puntual es vacio.
+\[ \sigma_p(S) = \emptyset\]
+
+Puesto que no tenemos valores en el espectro puntual es más fácil buscar primero el espectro
+residual si es que existe. Como sabemos que el radio espectral como mucho es 1 sólo tenemos que
+centrarnos en valores \( |\lambda|\leq 1 \). En el caso de que la imagen de \( (S - \lambda I)\) no
+sea densa en \( \ell^2\) tenemos que poder encontrar vectores de \( \ell^2 \) que no puedan
+expresarse mediante combinación lineal de vectores de la imagen de \( (S - \lambda I)\). Un vector
+de \( \ell^2\) que sea perpendicular a la imagen \( \text{Im}(S - \lambda I)\) cumplirá esto ya que
+no podrá expresarse como \( \sum^\infty \alpha_e v_n\) donde \( v_n\) es una base ortonormal de la
+imagen  \( \text{Im}(S - \lambda I)\).  
+
+Para \( |\lambda|<1\) el vector \( (1,\lambda^* , (\lambda^2))^* , ... , (\lambda^n)^* , ... ) \)
+pertenece a \( \ell^2 \) ya que \( \sum^\infty_{n=1} |\lambda|^{2(n-1)}\) es convergente por ser una
+serie geométrica convergente pero se puede demostrar\footnote{Es laborioso pero no dificil.} que es
+ortogonal a toda imagen \( (S-\lambda I)v\). Para \( \lambda =1\) ya no podemos construir tal
+vector. Por lo tanto tenemos \( \sigma_r(S) = D(0, 1) = \{\lambda \in \mathbb{C} : |\lambda|<1\}\).
+Finalmente como el espectro debe ser cerrado el espectro continuo debe ser la circumferencia unidad
+\( \sigma_c(S) =\{\lambda \in \mathbb{C} : |\lambda | =1\} \). 
+
+Este operador no puede ser normal ya que su espectro residual es no vacio. 
+
+
+
+
+
+
+\newpage
+
+# Operadores compactos 
+
+Un operador \( T: \mathcal{H} \)es compacto 
+
+
+
+
